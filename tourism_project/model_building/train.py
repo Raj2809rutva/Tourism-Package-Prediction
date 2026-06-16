@@ -15,12 +15,22 @@ import os
 from huggingface_hub import login, HfApi, create_repo
 from huggingface_hub.utils import RepositoryNotFoundError, HfHubHTTPError
 import mlflow
-from google.colab import userdata
 
 mlflow.set_tracking_uri("http://localhost:5000")
 mlflow.set_experiment("mlops-training-experiment")
 
-HF_TOKEN = userdata.get("HF_TOKEN")   # read from environment
+
+import os
+
+try:
+    from google.colab import userdata
+    HF_TOKEN = userdata.get("HF_TOKEN")
+except:
+    HF_TOKEN = os.getenv("HF_TOKEN")
+
+if HF_TOKEN is None:
+    raise ValueError("HF_TOKEN not found in Colab secrets or environment variables")
+
 api = HfApi(token=HF_TOKEN)
 
 Xtrain_path = "hf://datasets/Raj2809/Tourism-Package-Prediction/Xtrain.csv"

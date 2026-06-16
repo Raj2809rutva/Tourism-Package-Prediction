@@ -1,9 +1,8 @@
 
 from huggingface_hub import HfApi
-from google.colab import userdata
 import os
 
-HF_TOKEN = userdata.get("HF_TOKEN")   # read from environment
+HF_TOKEN = os.getenv("HF_TOKEN")   # read from environment
 api = HfApi(token=HF_TOKEN)
 
 api.upload_folder(
